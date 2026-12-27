@@ -1,0 +1,10 @@
+[package]
+name = "bshell-core"
+description = "Command execution engine and session handling for the Bluetooth shell server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bshell-proto.workspace = true

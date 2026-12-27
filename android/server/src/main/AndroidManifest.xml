@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 蓝牙：服务端要 BluetoothServerSocket + 注册 SDP 记录 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- BLE 广播要用（第 101 轮加）：把"我在局域网的哪个地址"放进广播包 ✓
+         实测依据：mDNS 在两个手机之间被 AP 隔离掐掉了 ✗（见 docs/miuix-progress.md §25.3）
+         ⚠️ Android 12+ 这是**运行时**权限 ✗ —— 没给的话 startAdvertising 会抛 SecurityException ✓
+         （前台服务类型要求的那几个权限里也点了它的名 ✓ 见下面的注释 ✓） -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+
+    <!-- 保活：前台服务 + 唤醒锁 + 开机自启 + 申请免电池优化 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!-- WiFi 文件通道：监听 TCP 端口要 INTERNET，读网络状态用来把地址报给用户 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!--
+        **这一条是前台服务能不能起来的关键，别删。**
+
+        Android 14 起，`foregroundServiceType="connectedDevice"` 要求「声明
+        FOREGROUND_SERVICE_CONNECTED_DEVICE」**并且**至少持有列表里的一个权限：
+        BLUETOOTH_ADVERTISE / BLUETOOTH_CONNECT / BLUETOOTH_SCAN /
+        CHANGE_NETWORK_STATE / CHANGE_WIFI_STATE / NFC ...
+
+        那几个蓝牙权限都是**运行时**权限——用户只要没给（或者刚拒绝、刚清过
+        应用数据），启动服务就会抛 SecurityException 把进程干掉，表现是
+        「点了启动没反应，日志里一条崩栈」。
+
+        CHANGE_NETWORK_STATE 是**普通权限，安装即授予**，所以它保证这个
+        条件任何时候都成立，服务不会因为权限没给而连启动都启动不了。
+    -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <!--
+        存储：收到的文件要落到 /sdcard/Download/BluetoothShell。
+        Android 11+ 写公共目录需要「所有文件访问」，会在设置页里让用户开。
+    -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <!-- Shizuku：不 root 也能拿到 shell 权限 -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:extractNativeLibs="true"
+        android:theme="@android:style/Theme.Material.Light.DarkActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            执行端常驻服务。
+
+            stopWithTask=false：从最近任务里划掉界面也不停服务，这是保活的关键之一。
+            foregroundServiceType=connectedDevice：Android 14 起前台服务必须声明类型。
+        -->
+        <service
+            android:name=".ServerService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice"
+            android:stopWithTask="false" />
+
+        <!-- 开机自启（只有在用户上次是「已启动」状态时才拉起） -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            adb 广播控制入口。动作名短到能手打：
+
+              adb shell am broadcast -a bsh.status
+              adb shell am broadcast -a bsh.config   （后面跟 -es token xxx）
+              adb shell am broadcast -a bsh.wifi     （后面跟 -ei port 8899）
+
+            注意：XML 注释里不能出现两个连续的减号，所以上面把参数写法省略了，
+            完整写法见 docs/ADB-CONTROL.md。
+
+            无头设备重启后没人能点界面，全靠这几条。exported=true 是必须的，
+            因为 adb 广播从 shell 进程发出来，非导出组件收不到。
+        -->
+        <receiver
+            android:name=".CmdReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="bsh.status" />
+                <action android:name="bsh.shizuku" />
+                <action android:name="bsh.config" />
+                <action android:name="bsh.wifi" />
+                <action android:name="bsh.wifistop" />
+                <action android:name="bsh.start" />
+                <action android:name="bsh.stop" />
+                <!--
+                    会话保活的两个调试入口，2026-10-06 补。
+                    CmdReceiver.kt 里早就有 ACTION_SESSIONS 与 ACTION_SESSIONS_KILL 两个常量，
+                    但清单里一直漏注册，于是隐式广播会被系统静默丢弃
+                    （dumpsys activity broadcasts 里能看到 skipped by policy:
+                    Background execution not allowed），只有显式广播 -n 才收得到。
+                    补上之后 adb shell am broadcast -a bsh.sessions 这种写法才算真的可用。
+                -->
+                <action android:name="bsh.sessions" />
+                <action android:name="bsh.sessions.kill" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Shizuku 的接入点。**这个 Provider 必须由 App 自己声明**——
+            Shizuku 的库只提供实现，不往清单里塞组件。
+
+            流程是「反向」的：Shizuku 管理器（跑在 shell / root 身份下）会来
+            **调用我们的 Provider**，把它的 binder 交给我们。所以：
+
+            - exported=true 是必须的，否则管理器调不进来
+            - permission 用 INTERACT_ACROSS_USERS_FULL（系统签名级），等于
+              「只有系统身份能调」，别的 App 碰不到
+            - authority 固定为 <包名>.shizuku，管理器按这个名字找我们
+        -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+
+</manifest>

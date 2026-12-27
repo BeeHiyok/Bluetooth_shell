@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/bshell-proto",
+    "crates/bshell-jni",
+    "crates/bshell-core",
+    "crates/bshell-server",
+    "crates/bshell-client",
+    "crates/bshell-android",
+    "crates/bshell-androidd",
+]
+exclude = [".tools"]
+
+[workspace.package]
+# Single source of truth for the version. Both the Windows server and the
+# Android APK read it (build.gradle.kts parses this very file), so the two ends
+# of a release always match. Rules: x = many features, y = fewer, z = bug fix.
+# See docs/VERSIONING.md. Only scripts/version.ps1 writes this line.
+version = "1.44.38"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+
+[workspace.dependencies]
+bshell-proto = { path = "crates/bshell-proto" }
+bshell-jni = { path = "crates/bshell-jni" }
+bshell-core = { path = "crates/bshell-core" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+panic = "abort"

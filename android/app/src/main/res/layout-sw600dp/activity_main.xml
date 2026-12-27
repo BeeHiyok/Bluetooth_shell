@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    平板布局（最小宽度 ≥ 600dp 时自动启用）。
+
+    手机上竖向空间紧张，所有东西只能上下堆；平板屏幕宽，堆在一起反而浪费。
+    这里改成**左右双栏**：左栏管设置和连接（要打字的地方），右栏整块给终端
+    ——终端永远不嫌大，而且横屏时左右分栏比上下堆叠好用得多。
+
+    控件 id 和手机版完全一致，所以 MainActivity 不需要任何改动。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <!-- ============ 左栏：标题 / 状态 / 设置 / 行式输入 ============ -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/statusText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:textAppearance="?android:attr/textAppearanceSmall"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/protocolText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:textAppearance="?android:attr/textAppearanceSmall" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/connectButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:minWidth="0dp"
+                    android:text="@string/connect" />
+
+                <Button
+                    android:id="@+id/menuButton"
+                    style="@style/OverflowButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/settings_menu"
+                    android:text="@string/overflow_glyph" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/settingsPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+
+                <Spinner
+                    android:id="@+id/deviceSpinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                    android:id="@+id/deviceSpinner"        <!--
+            IP 地址：**选中设备之后填**。走 WiFi 时终端连的是它。
+
+            放在设备选择框正下方，是因为「连哪台」和「它的地址」是一回事，
+            中间隔着别的控件会让人以为它们无关。
+
+            和「文件传输」页里那个地址框是**同一个值**（两个界面看到的必须
+            一致，否则用户会以为连错了设备）。连接用外面那个「连接」按钮。
+        -->
+        <EditText
+            android:id="@+id/peerHostInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/peer_host_hint"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions"
+            android:maxLines="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/tokenInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/token_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textNoSuggestions"
+                        android:maxLines="1" />
+
+                    <Button
+                        android:id="@+id/refreshButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="0dp"
+                        android:text="@string/refresh" />
+                </LinearLayout>
+
+                <!--
+            **执行身份由客户端点名。**
+
+            服务端只负责「有没有」这个能力（探到 su 就有 root、Shizuku 授权了
+            就有 shell 身份）。用哪个是每次连接的选择——同一台执行端被不同
+            客户端连的时候各选各的，所以这个开关放在客户端。
+
+            选不到的身份不会悄悄降级：服务端会明确回「没有可用的 su / rish」。
+        -->
+        <Spinner
+            android:id="@+id/elevateSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />        <!-- 超时输入框占满整行：连接按钮已经移到顶部的信息行里了 -->
+                <EditText
+                    android:id="@+id/timeoutInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/timeout_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLines="1" />
+
+                <!-- 状态载体，入口在右上角的「⋮」菜单里，见 activity_main.xml 的说明 -->
+                <CheckBox
+                    android:id="@+id/allowEmptyTokenCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
+                <CheckBox
+                    android:id="@+id/unlimitedTimeoutCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
+                <CheckBox
+                    android:id="@+id/shellModeCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
+                <CheckBox
+                    android:id="@+id/collapseInputCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
+                <CheckBox
+                    android:id="@+id/hideAudioCheck"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+    ity="gone" />
+
+        <!--
+            文件传输面板。默认收起，入口在右上角「⋮」菜单里的「文件传输」。
+        -->
+        <LinearLayout
+            android:id="@+id/transferPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+        <!--
+            WiFi 文件传输。
+            蓝牙带宽窄，传大文件慢；WiFi 快得多，而且能**多开连接并行传**。
+            线程数 1~64 由用户自己选：小文件 1 条就够，大文件开多条才吃得满带宽。
+        -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="?android:attr/listDivider" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/transfer_title"
+            android:textStyle="bold" />
+
+        <!-- 传输方式：自动 / 蓝牙 / WiFi（手机版同款） -->
+        <TextView
+            android:id="@+id/targetInfoText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:textStyle="bold"
+            android:text="@string/target_unknown" />
+
+        <Spinner
+            android:id="@+id/transportSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/wifiHostInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:hint="@string/wifi_host_hint"
+                android:importantForAutofill="no"
+                android:inputType="textNoSuggestions"
+                android:maxLines="1" />
+
+            <EditText
+                android:id="@+id/wifiPortInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/wifi_port_hint"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLines="1" />
+        </LinearLayout>
+
+                <!-- ===== 服务端（对端）===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/section_server"
+            android:textStyle="bold" />
+<EditText
+            android:id="@+id/remotePathInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/remote_path_hint"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions"
+            android:maxLines="1" />
+
+        <!-- ===== 本机 ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/section_local"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/localDirInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/local_dir_hint"
+            android:importantForAutofill="no"
+            android:inputType="textNoSuggestions"
+            android:maxLines="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/threads_label" />
+
+            <SeekBar
+                android:id="@+id/threadsBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="63" />
+
+            <!-- 线程数可直接输入，和滑块双向同步（手机版同款） -->
+            <EditText
+                android:id="@+id/threadsText"
+                android:layout_width="56dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="2"
+                android:maxLines="1"
+                android:selectAllOnFocus="true"
+                android:text="@string/threads_one" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/sendFileButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/send_file" />
+
+            <Button
+                android:id="@+id/getFileButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/get_file" />
+        </LinearLayout>
+
+        <!-- 浏览对端文件（蓝牙和 WiFi 都支持） -->
+        <Button
+            android:id="@+id/browseButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/browse_button" />
+
+        <ProgressBar
+            android:id="@+id/transferBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="1000"
+            android:visibility="gone" />
+
+        
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/transferText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="?android:attr/textAppearanceSmall"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/cancelTransferButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/transfer_cancel"
+                android:visibility="gone" />
+        </LinearLayout>
+        </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/inputPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical">
+
+                <!--
+                    命令框和「发送」并排：发送本来就是这个输入框的动作，
+                    单独占一行只会让下面那排按钮挤成三份、每份都看不清。
+
+                    「清屏」挪进右上角三个点——偶尔才用一次，
+                    不该和「发送 / 取消」抢同一行的宽度。
+                -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/commandInput"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/command_hint"
+                        android:importantForAutofill="no"
+                        android:inputType="textNoSuggestions"
+                        android:maxLines="1" />
+                <Button
+
+                    android:id="@+id/cancelButton"
+
+                    android:layout_width="wrap_content"
+
+                    android:layout_height="wrap_content"
+
+                    android:layout_marginStart="6dp"
+
+                    android:minWidth="72dp"
+
+                    android:text="@string/cancel" />
+
+
+                
+
+                    <Button
+                        android:id="@+id/sendButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:minWidth="72dp"
+                        android:text="@string/send" />
+                </LinearLayout>            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ============ 右栏：终端 + 功能键 ============ -->
+    <LinearLayout
+        android:id="@+id/contentArea"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:orientation="vertical">
+
+        <com.bshell.sender.TerminalView
+            android:id="@+id/terminalView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!--
+            终端专属：功能键行。
+            平板是双栏，终端和传输面板同时可见、不需要切换，所以这层只是
+            为了和手机版共用同一套 id（缺 id 会让生成的绑定字段变成可空）。
+        -->
+        <LinearLayout
+            android:id="@+id/terminalExtras"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#141418"
+            android:orientation="vertical"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp">
+
+            <LinearLayout
+                android:id="@+id/keyRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/keyEsc"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_esc" />
+
+                <Button
+                    android:id="@+id/keyCtrl"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_ctrl" />
+
+                <Button
+                    android:id="@+id/keyAlt"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_alt" />
+
+                <Button
+                    android:id="@+id/keyTab"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_tab" />
+
+                <Button
+                    android:id="@+id/keyLeft"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_left" />
+
+                <Button
+                    android:id="@+id/keyDown"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_down" />
+
+                <Button
+                    android:id="@+id/keyUp"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_up" />
+
+                <Button
+                    android:id="@+id/keyRight"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_right" />
+
+                <Button
+                    android:id="@+id/keyDash"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_dash" />
+
+                <Button
+                    android:id="@+id/keySlash"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_slash" />
+
+                <Button
+                    android:id="@+id/keyPipe"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_pipe" />
+
+                <Button
+                    android:id="@+id/keyHome"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_home" />
+
+                <Button
+                    android:id="@+id/keyPipeMore"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_more" />
+
+                <Button
+                    android:id="@+id/keyPaste"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_paste" />
+
+                <Button
+                    android:id="@+id/keyMouse"
+                    style="@style/TerminalKey"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/key_mouse" />
+            </LinearLayout>
+        </LinearLayout>
+        </LinearLayout>
+
+        <!--
+            底部标签栏。平板上**隐藏**：双栏布局里终端和传输面板本来就同时
+            看得见，没有「切换」这回事。留着是为了和手机版共用同一套 id。
+        -->
+        <LinearLayout
+            android:id="@+id/tabBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/tabTerminal"
+                style="@style/TerminalKey"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/tab_terminal" />
+
+            <Button
+                android:id="@+id/tabTransfer"
+                style="@style/TerminalKey"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/tab_transfer" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

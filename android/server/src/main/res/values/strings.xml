@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 默认语言：简体中文。英文在 values-en/。 -->
+<resources>
+    <string name="app_name">蓝牙命令执行器</string>
+
+    <string name="version_line">执行核心版本 %1$s</string>
+    <string name="status_running">正在监听，等待客户端接入。</string>
+    <string name="status_stopped">服务未启动。</string>
+
+    <string name="hint_token">连接令牌 token（留空 = 不校验）</string>
+    <string name="use_root">用 root 执行（su）</string>
+    <string name="allow_unpaired">允许未配对的设备接入（无头设备必开）</string>
+    <string name="probe_root">申请 root 权限</string>
+    <string name="su_path_remembered">上次检测到的 su：%1$s</string>
+    <string name="probing_root">正在检测 root …（Magisk 可能会弹授权框，请在平板上确认）</string>
+    <string name="root_ok">root 可用\nsu：%1$s\n身份：%2$s</string>
+    <string name="root_missing">root 不可用\n%1$s</string>
+
+    <string name="label_mode">会话模式</string>
+    <string name="mode_auto">auto（由客户端选，推荐）</string>
+    <string name="mode_exec">exec（每条命令一个进程，有退出码）</string>
+    <string name="mode_shell">shell（常驻解释器，保留 cd 等状态）</string>
+
+    <string name="hint_cwd">工作目录（默认 /sdcard/Download/BluetoothShell）</string>
+
+    <string name="start_service">启动执行端</string>
+    <string name="stop_service">停止执行端</string>
+
+    <string name="battery_button">申请免电池优化（保活必做）</string>
+    <string name="discoverable_button">允许被发现（让别人搜到本机）</string>
+    <string name="discoverable_ok">已设为可被发现 5 分钟，对方现在能搜到本机。</string>
+    <string name="discoverable_failed">没能打开「可被发现」，请在系统蓝牙设置里手动打开。</string>
+    <string name="discoverable_denied">你拒绝了「可被发现」请求。</string>
+    <string name="battery_already_ok">已经在免电池优化名单里了。</string>
+    <string name="battery_manual">请在系统设置 → 电池 → 应用启动管理里，把本应用设为「允许自启动 / 允许后台活动」。</string>
+
+    <string name="log_title">运行日志</string>
+
+    <!-- WiFi 文件通道 -->
+    <string name="wifi_channel">开启 WiFi 文件通道（传大文件快得多）</string>
+    <string name="wifi_port_hint">WiFi 端口（默认 8899）</string>
+    <string name="grant_storage">存储权限</string>
+    <string name="wifi_addr">WiFi 通道：%1$s</string>
+    <string name="wifi_off">WiFi 通道未开启</string>
+    <string name="wifi_starting">正在开启 …</string>
+    <string name="wifi_failed">WiFi 通道开启失败，请看下方日志</string>
+    <string name="wifi_clients">%1$s（当前 %2$d 条连接）</string>
+    <string name="storage_ok">存储权限已就绪，收到的文件会存到 /sdcard/Download/BluetoothShell</string>
+    <string name="storage_request">已申请存储权限，请在系统弹窗里允许</string>
+    <string name="storage_settings">请在弹出的系统设置页里打开「所有文件访问」</string>
+    <string name="need_bluetooth_permission">没有蓝牙权限，无法作为执行端。请在系统设置里授予「附近的设备」权限。</string>
+    <string name="clear_log">清空</string>
+    <string name="no_log">（暂无日志）</string>
+
+    <string name="notif_channel">执行端服务</string>
+    <string name="notif_channel_desc">蓝牙命令执行器常驻通知</string>
+    <string name="notif_title">蓝牙命令执行器正在运行</string>
+    <string name="notif_text">等待客户端通过蓝牙接入</string>
+    <string name="notif_stop">停止</string>
+    <string name="shizuku_unknown">Shizuku：正在检测…</string>
+    <string name="shizuku_missing">Shizuku：没装或没启动（装上并启动后可免 root 执行）</string>
+    <string name="shizuku_need_perm">Shizuku：已连接，但还没授权</string>
+    <string name="shizuku_ready">Shizuku：已就绪（%1$s，服务 v%2$d）</string>
+    <string name="shizuku_request">申请 Shizuku 权限</string>
+    <string name="shizuku_requested">已发出申请，请在 Shizuku 的弹窗里允许</string>
+    <string name="shizuku_reinstall">Shizuku 没在运行。请先打开 Shizuku 并启动它</string>    <string name="use_shizuku">用 Shizuku 执行（免 root）</string>
+    <string name="root_unknown">root：正在检测…</string>
+    <string name="root_none">root：不可用（装 Magisk / KernelSU 后点右边的按钮申请）</string>
+    <string name="root_ok_manager">root：%1$s %2$s（%3$s）</string>
+    <string name="root_ok_plain">root：已授权（%1$s）</string>
+    <string name="root_requested">已发起申请，请在 %1$s 的弹窗里允许</string></resources>

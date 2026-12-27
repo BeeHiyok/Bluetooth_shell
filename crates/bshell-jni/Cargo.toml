@@ -1,0 +1,9 @@
+[package]
+name = "bshell-jni"
+description = "Hand written JNI plumbing shared by the Android client and the Android execution end"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]

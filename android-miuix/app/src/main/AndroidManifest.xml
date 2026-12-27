@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    -m 分叉版的清单。
+
+    权限列表与原版逐条一致：复用的 ShellLink / ShellTransport / BshNative 在运行期
+    要的正是这些（蓝牙三代权限、WiFi/INTERNET、存储三代、Shizuku），少一条就会在
+    真机上以"权限被拒"的形式失败，而不是编译期报错。
+
+    与原版的两处**有意不同**：
+      1. 界面类换成 com.bshell.sender.miuix.MiuixMainActivity（Compose/MIUIX 版）
+      2. 应用名用 app_name_miuix —— 两个版本可以同时装，图标文字必须能分辨
+
+    主题仍用原版的 Theme.BshShell（@android:style 系，无 ActionBar），
+    Compose 的 ComponentActivity 不需要 AppCompat/Material 主题。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Classic Bluetooth permissions, only needed up to Android 11. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <!-- Android 12+ runtime permissions. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="true" />
+
+    <!-- 文件传输 + WiFi 通道。INTERNET 既能连 WiFi 对端，也是监听 TCP 端口所必需的。 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+
+    <!-- 存储权限分三代，全都要声明，系统按版本挑（详见原版清单的注释）。 -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <!-- Shizuku：借 adb / root 起的常驻进程执行特权操作，不需要 root -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name_miuix"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BshShell">
+
+        <activity
+            android:name=".miuix.MiuixMainActivity"
+            android:launchMode="singleTop"
+            android:exported="true"
+            android:label="@string/app_name_miuix"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

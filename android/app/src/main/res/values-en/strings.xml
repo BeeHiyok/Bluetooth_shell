@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English strings. The default resources (values/strings.xml) are Simplified
+  Chinese, so this folder is only used when the device locale is English.
+
+  Strings that start or end with \n are wrapped in double quotes so the resource
+  compiler does not trim the whitespace.
+-->
+<resources>
+    <string name="app_name">Bluetooth Command Sender</string>
+
+    <string name="refresh">Refresh</string>
+    <!-- Extra key row: a touch screen has none of these, but a terminal needs them -->
+    <string name="key_ctrl">CTRL</string>
+    <string name="key_alt">ALT</string>
+    <string name="key_alt_on">ALT ✓</string>
+    <string name="key_esc">ESC</string>
+    <string name="key_tab">TAB</string>
+    <string name="key_up">↑</string>
+    <string name="key_down">↓</string>
+    <string name="key_left">←</string>
+    <string name="key_right">→</string>
+    <string name="key_pipe">|</string>
+    <string name="key_slash">/</string>
+    <string name="key_dash">-</string>
+    <string name="key_home">~</string>
+    <string name="key_more">&gt;</string>
+    <string name="key_paste">Paste</string>
+    <!-- Mouse reporting toggle (a remote program may enable it and then crash) -->
+    <string name="key_mouse">Mouse</string>
+    <string name="key_mouse_on">Mouse ✓</string>
+    <string name="mouse_off_toast">Mouse reporting off — tapping the screen raises the keyboard again.</string>
+    <!-- Row input panel visibility policy -->
+    <string name="collapse_input_on_ime">Collapse input row while the keyboard is up</string>
+    <string name="hide_audio_devices">Hide audio devices (headsets etc.)</string>
+    <string name="settings_menu">Settings</string>
+    <string name="session_info">Session info</string>
+    <string name="session_info_none">Not connected yet.</string>
+    <string name="overflow_glyph">⋮</string>
+
+    <!-- WiFi file transfer -->
+    <string name="transfer_title">File transfer</string>
+    <string name="tab_terminal">Terminal</string>
+    <string name="tab_transfer">Files</string>
+    <string name="wifi_host_hint">Executor IP (e.g. 192.168.1.5)</string>
+    <string name="wifi_port_hint">Port</string>
+    <string name="remote_path_hint">File to fetch (uploads keep their own name)</string>
+    <string name="threads_label">Threads</string>
+    <string name="threads_one">1</string>
+    <string name="send_file">Pick a file to send</string>
+    <string name="get_file">Fetch a file</string>
+    <string name="grant_storage">Storage permission</string>
+    <string name="transfer_progress">%1$s / %2$s (%3$d%%) · %4$d threads</string>
+    <string name="transfer_done">Sent %1$s using %2$d threads</string>
+    <string name="transfer_running">Transferring…</string>
+    <string name="transfer_busy">The previous transfer is still running</string>
+    <string name="no_file_picked">No file selected</string>
+    <string name="need_wifi_host">Enter the executor IP and port first</string>
+    <string name="need_remote_path">Fetching needs a remote path</string>
+    <string name="storage_ok">Storage access is ready; received files can go to shared storage</string>
+    <string name="storage_request">Storage permission requested — please allow it in the system dialog</string>
+    <string name="transfer_progress_bt">%1$s / %2$s (%3$d%%) · Bluetooth</string>
+    <string name="transfer_done_bt">Sent %1$s over Bluetooth</string>
+    <string name="transfer_done_dl">Received %1$s → %2$s</string>
+    <string name="transfer_link_lost">Bluetooth link dropped; transfer aborted</string>
+    <string name="transfer_batch">File %1$d of %2$d</string>
+
+    <!-- Long-press entry menu -->
+    <string name="entry_download">Download to this device</string>
+    <string name="entry_copy">Copy to another folder on the server</string>
+    <string name="entry_move">Move to another folder on the server</string>
+    <string name="entry_props">Properties</string>
+
+    <!-- Properties dialog -->
+    <string name="prop_name">Name</string>
+    <string name="prop_path">Path</string>
+    <string name="prop_type">Type</string>
+    <string name="prop_type_dir">Folder</string>
+    <string name="prop_type_file">File</string>
+    <string name="prop_size">Size</string>
+    <string name="prop_mtime">Modified</string>
+    <string name="prop_unknown">(unknown)</string>
+
+    <string name="pick_target_copy">Tap a folder to copy it into</string>
+    <string name="pick_target_move">Tap a folder to move it into</string>
+    <string name="copy_done">Copied to %1$s</string>
+    <string name="copy_failed">Copy failed</string>
+
+    <string name="rate">%1$s/s</string>
+    <string name="eta">%1$s left</string>
+    <string name="browse_button">Browse remote files</string>
+    <string name="browse_title">Remote files</string>
+    <string name="browse_up">Up</string>
+    <string name="browse_refresh">Refresh</string>
+    <string name="browse_loading">Reading directory…</string>
+    <string name="browse_empty">(this directory is empty)</string>
+    <string name="browse_need_conn">Connect over Bluetooth first, or fill in the WiFi address</string>
+    <string name="browse_close">Close</string>
+    <string name="browse_pick">Download this</string>
+    <string name="browse_dir_rows">%1$d folders, %2$d files</string>
+    <string name="transport_auto">Transport: Auto (WiFi when an address is set)</string>
+    <string name="transport_bt">Transport: Bluetooth only</string>
+    <string name="transport_wifi">Transport: WiFi only</string>
+    <string name="transport_need_bt">Bluetooth-only selected, but Bluetooth is not connected</string>
+    <string name="transport_need_wifi">No peer address: fill the WiFi host on the File transfer page, or connect over Bluetooth once (it fills itself)</string>
+    <string name="all_devices_filtered">Every device was hidden by the audio filter — untick it to see them all.</string>
+    <!-- Context menu shown after long-pressing the terminal to select text -->
+    <string name="menu_copy">Copy</string>
+    <string name="menu_select_all">Select all</string>
+    <string name="menu_selection_count">%1$d chars selected</string>
+    <string name="key_ctrl_on">CTRL ✓</string>
+    <string name="terminal_mode_hint">Terminal mode: keys go straight to the remote; tap the terminal to raise the keyboard.</string>
+    <string name="scan_start">Scan</string>
+    <string name="scan_stop">Stop scan</string>
+    <string name="scanning">Scanning for nearby devices … (the other end must be discoverable)</string>
+    <string name="scan_done">Scan finished: %1$d paired, %2$d unpaired nearby.</string>
+    <string name="scan_found_nothing">Nothing found. Make sure the other device is discoverable, then try again.</string>
+    <string name="scan_failed">Could not start scanning — check the "nearby devices" permission.</string>
+    <string name="tag_paired">paired</string>
+    <string name="tag_unpaired">not paired</string>
+    <string name="bonding">Pairing with %1$s … (confirm on both devices)</string>
+    <string name="bond_failed">Pairing failed or was cancelled.</string>
+    <string name="bond_timeout">Pairing timed out. Try again, or pair it in system settings first.</string>
+    <string name="no_devices">No devices. Tap "Scan" to look for nearby machines; the other end must be discoverable.</string>
+    <!-- The device we last used is gone (usually because the peer re-paired and its address changed) -->
+    <string name="saved_device_missing">Last device "%1$s" is no longer in the list — pick a device again (re-pairing changes the Bluetooth address, which invalidates the old bond).</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="send">Send</string>
+    <string name="cancel">Cancel</string>
+    <string name="clear">Clear</string>
+
+    <string name="token_hint">Token printed by bsh-server</string>
+    <string name="allow_empty_token">Allow empty token</string>
+    <string name="empty_token_ok">Empty token allowed: the server must run with --no-auth (or have no token configured).</string>
+    <string name="timeout_hint">Timeout ms (blank = server default)</string>
+    <string name="timeout_hint_unlimited">unlimited (no timeout)</string>
+    <string name="timeout_hint_shell">Not used in persistent shell mode (one process per session)</string>
+    <string name="timeout_unlimited">No limit</string>
+    <string name="command_hint">Shell command</string>
+    <string name="shell_mode">Persistent shell (keeps cd / set state, no exit code)</string>
+    <string name="unnamed_device">(unnamed device)</string>
+
+    <string name="protocol_version">Protocol v%1$d · Rust core loaded</string>
+    <string name="no_adapter">This device has no Bluetooth adapter.</string>
+    <string name="no_paired_devices">No paired devices. Pair the PC in Android Settings first.</string>
+    <string name="paired_devices">%1$d paired device(s). Pick the PC and tap Connect.</string>
+    <string name="need_permission">Bluetooth permission is required.</string>
+    <string name="permission_denied">Bluetooth permission was denied, so no device can be used.</string>
+    <string name="pick_device_first">Pick a paired device first.</string>
+    <string name="token_required">Enter the token that bsh-server printed.</string>
+    <!-- Connecting without pairing (the executor listens on an insecure channel by default) -->
+    <string name="connecting_no_pair">Connecting to %1$s (unpaired, using the no-pairing channel)…</string>
+    <string name="out_unpaired_fallback">Direct unpaired connect failed — falling back to pairing…</string>
+    <string name="connecting">Connecting to %1$s …</string>
+    <string name="connecting_retry">Connect failed, retrying (%1$d/%2$d) …</string>
+    <string name="disconnecting">Disconnecting …</string>
+    <string name="switching_mode">Switching session mode, reconnecting …</string>
+    <string name="out_switching_mode">"\n=== switching session mode to %1$s, reconnecting ===\n"</string>
+    <string name="connected_status">Connected. Type a command.</string>
+    <!-- shell mode is a real PTY terminal: details go on the status line, never into
+         the remote screen (they would be overwritten by the shell prompt). -->
+    <string name="connected_shell">Connected: real terminal (PTY) · server %1$s · cwd %2$s</string>
+    <string name="disconnected_status">Disconnected: %1$s</string>
+    <string name="flag_timeout">, timed out</string>
+    <string name="flag_killed">, cancelled</string>
+
+    <string name="out_command">"\n&gt; %1$s\n"</string>
+    <string name="out_connected">"\n=== connected ===\n"</string>
+    <string name="out_disconnected">"\n=== disconnected: %1$s ===\n"</string>
+    <string name="out_stderr">"[stderr] "</string>
+    <string name="out_exit">"\n[exit %1$d%2$s]  command #%3$d\n"</string>
+    <string name="out_error">"\n[error %1$d] %2$s\n"</string>
+    <string name="out_cancel_sent">"\n[asked the server to cancel command %1$d]\n"</string>
+    <string name="out_protocol_error">"\n[protocol error] %1$s\n"</string>
+
+    <string name="info_version">Protocol version: %1$s</string>
+    <string name="info_server">Server: %1$s</string>
+    <string name="info_os">Platform: %1$s</string>
+    <string name="info_mode">Session mode: %1$s</string>
+    <string name="info_shell">Interpreter: %1$s</string>
+    <string name="info_cwd">Working directory: %1$s</string>
+    <string name="mode_exec">exec (one process per command, exit codes included)</string>
+    <string name="mode_shell">shell (persistent interpreter, state kept, no exit code)</string>
+    <string name="mode_name_exec">exec</string>
+    <string name="mode_name_shell">shell</string>
+    <string name="out_mode_forced">"\nNote: you asked for %1$s but the server granted %2$s.\nStart bsh-server with the default --mode auto (or --mode shell) to get a persistent shell.\n"</string>
+
+    <string name="reason_closed_by_peer">the server closed the connection</string>
+    <string name="reason_engine_rejected">the engine rejected the incoming data</string>
+    <string name="reason_stream_broken">the protocol stream is broken</string>
+    <string name="reason_no_adapter">this device has no Bluetooth adapter</string>
+    <string name="reason_permission">missing Bluetooth permission</string>
+    <string name="reason_connect_failed">connection failed</string>
+    <string name="reason_connect_failed_after_retries">connection failed after %1$d attempts</string>
+    <string name="reason_unexpected">unexpected error</string>
+    <string name="reason_closed_by_user">closed by the user</string>
+    <string name="section_server">Server (remote device)</string>
+    <string name="section_local">This device</string>
+    <string name="local_dir_hint">Save to (blank = default downloads)</string>
+
+    <string name="target_unknown">Target: (not connected)</string>
+    <string name="target_unavailable">Target: the selected transport is unavailable</string>
+    <string name="target_bt">Target: %1$s%2$s (Bluetooth)</string>
+    <string name="target_wifi">Target: %1$s (WiFi %2$s:%3$d)</string>
+
+    <string name="transfer_cancel">Cancel</string>
+    <string name="transfer_cancelled">Cancelled</string>
+
+    <string name="menu_storage">Storage permission</string>    <string name="transfer_cancelling">Cancelling…</string>
+    <string name="local_dir_bad">Cannot create %1$s, using the default downloads folder</string>
+    <string name="transport_bt_short">Bluetooth</string>
+    <string name="transport_wifi_short">WiFi</string>
+    <string name="target_this_link">connected device</string>    <string name="paired_tag">connected</string>
+    <string name="token_rejected">Wrong token: the server refused this connection</string>
+    <string name="elevate_none">Identity: normal (app uid)</string>
+    <string name="elevate_root">Identity: root (su)</string>
+    <string name="elevate_shizuku">Identity: Shizuku (shell, no root)</string>    <string name="elevate_switched">Identity switched: %1$s (interpreter %2$s)</string>
+    <string name="elevate_short_none">normal</string>
+    <string name="elevate_short_root">root</string>
+    <string name="elevate_short_shizuku">Shizuku</string>
+    <string name="mode_label_shell">terminal</string>
+    <string name="mode_label_exec">command</string>
+    <string name="connected_line">Connected; %1$s; server %2$s</string>
+    <string name="server_unknown">server</string>
+    <string name="peer_host_hint">Peer IP (used over WiFi)</string>
+    <string name="device_manual_ip">Enter IP manually</string>
+    <string name="device_manual_hint">Fill the peer IP below</string>
+    <string name="device_manual_need_ip">Fill the peer IP below first</string>
+    <string name="remote_exit_reconnect">Remote shell exited, reconnecting…</string>
+    <string name="remote_exit_give_up">Remote shell exited %1$d times in a row; auto-reconnect stopped. Check the execution identity, then reconnect manually</string>
+    <string name="term_banner_link">[bshell] connected: %1$s  server %2$s</string>
+    <string name="term_banner_env">%1$s · %2$s · identity %3$s · %4$s</string>
+    <string name="term_banner_mode">session %1$s</string>
+</resources>

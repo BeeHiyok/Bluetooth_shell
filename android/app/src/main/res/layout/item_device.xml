@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    设备下拉里的一行。
+
+    左边两行：设备名、下面的蓝牙地址（加配对状态）。
+    右边一行：IP —— **只有确实知道是哪台设备的 IP 时才填**。
+
+    蓝牙地址是设备的稳定标识（IP 会变、会有多张网卡），所以它永远有；
+    IP 是链路信息，不知道就留空——显示错的设备比不显示更糟（踩过）。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/deviceName"
+            style="@style/DeviceItemLine1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/deviceDetail"
+            style="@style/DeviceItemLine2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/deviceIp"
+        style="@style/DeviceItemLine2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:gravity="end"
+        android:maxLines="1" />
+</LinearLayout>

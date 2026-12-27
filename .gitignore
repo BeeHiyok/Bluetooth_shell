@@ -1,0 +1,80 @@
+# Rust
+/target/
+
+# Android build outputs and machine specific files
+/android/app/build/
+/android/build/
+/android/.gradle/
+/android/local.properties
+/android/app/src/main/jniLibs/
+/android/app/debug.keystore
+
+# -m 分叉版（MIUIX/Compose）的构建输出
+/android-miuix/build/
+/android-miuix/.gradle/
+/android-miuix/app/build/
+/android-miuix/app/src/main/jniLibs/
+# 这个目录是 syncSharedClientSources 任务生成出来的原客户端源码副本，
+# 单一来源是 /android/app/src/main/java —— 不要提交它。
+/android-miuix/app/shared-src/
+
+# Offline toolchain and scratch files (large, machine specific)
+/.tools/w64devkit/
+/.tools/gradle-8.10.2/
+/.tools/gradle-home/
+/.tools/android-sdk/
+/.tools/android-user-home/
+/.tools/rust-std-stage/
+/.tools/sdk-pkgs/
+/.tools/apk-extract/
+/.tools/apk-libs/
+/.tools/jni-host-out/
+/.tools/*.7z.exe
+/.tools/*.zip
+/.tools/*.tar.gz
+/.tools/*.log
+/.tools/*.out
+/.tools/*.err
+
+# Local logs
+*.log
+
+# Local toolchains, build output, and device tests
+/.tools/
+/.win-acceptance/
+/APK/
+/win-server/
+/.cargo/config.toml
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+**/local.properties
+**/src/main/jniLibs/
+*.apk
+*.aab
+*.exe
+*.so
+*.dll
+*.zip
+
+# Signing material and local settings
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+key.properties
+keystore.properties
+.env
+.env.*
+
+# Internal notes and historical drafts
+/AGENTS.md
+/*agent*.md
+/HANDOFF*.md
+/docs/agent/
+/docs/*-proprietary-archive.md
+/docs/miuix-progress.md
+/docs/miuix-ui-plan.md
+/docs/windows-keepalive-notes.md

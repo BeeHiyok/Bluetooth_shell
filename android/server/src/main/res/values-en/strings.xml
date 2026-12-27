@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English. The default (values/) is Simplified Chinese. -->
+<resources>
+    <string name="app_name">Bluetooth Command Executor</string>
+
+    <string name="version_line">execution core %1$s</string>
+    <string name="status_running">Listening for a client.</string>
+    <string name="status_stopped">Service is not running.</string>
+
+    <string name="hint_token">Connection token (blank = no authentication)</string>
+    <string name="use_root">Run as root (su)</string>
+    <string name="allow_unpaired">Allow unpaired clients (required for headless devices)</string>
+    <string name="probe_root">Request root</string>
+    <string name="su_path_remembered">su found earlier: %1$s</string>
+    <string name="probing_root">Checking root … (Magisk may show a prompt — approve it on the tablet)</string>
+    <string name="root_ok">root available\nsu: %1$s\nidentity: %2$s</string>
+    <string name="root_missing">root not available\n%1$s</string>
+
+    <string name="label_mode">Session mode</string>
+    <string name="mode_auto">auto (client picks, recommended)</string>
+    <string name="mode_exec">exec (one process per command, has exit codes)</string>
+    <string name="mode_shell">shell (persistent interpreter, keeps cd etc.)</string>
+
+    <string name="hint_cwd">Working directory (default /sdcard)</string>
+
+    <string name="start_service">Start server</string>
+    <string name="stop_service">Stop server</string>
+
+    <string name="battery_button">Exempt from battery optimisation</string>
+    <string name="discoverable_button">Allow discovery (let others find this device)</string>
+    <string name="discoverable_ok">Discoverable for 5 minutes — other devices can find this one now.</string>
+    <string name="discoverable_failed">Could not enable discovery; turn it on in system Bluetooth settings.</string>
+    <string name="discoverable_denied">You declined the discoverable request.</string>
+    <string name="battery_already_ok">Already exempt from battery optimisation.</string>
+    <string name="battery_manual">Please allow auto-start / background activity for this app in the system battery settings.</string>
+
+    <string name="log_title">Log</string>
+    <string name="need_bluetooth_permission">No Bluetooth permission, cannot act as a server. Grant "Nearby devices" in system settings.</string>
+    <string name="clear_log">Clear</string>
+    <string name="no_log">(no log yet)</string>
+
+    <string name="notif_channel">Server service</string>
+    <string name="notif_channel_desc">Keeps the Bluetooth command executor alive</string>
+    <string name="notif_title">Bluetooth command executor is running</string>
+    <string name="notif_text">Waiting for a client over Bluetooth</string>
+    <string name="notif_stop">Stop</string>
+    <string name="shizuku_unknown">Shizuku: checking…</string>
+    <string name="shizuku_missing">Shizuku: not installed or not running</string>
+    <string name="shizuku_need_perm">Shizuku: connected, permission not granted</string>
+    <string name="shizuku_ready">Shizuku: ready (%1$s, service v%2$d)</string>
+    <string name="shizuku_request">Request Shizuku permission</string>
+    <string name="shizuku_requested">Request sent, allow it in the Shizuku dialog</string>
+    <string name="shizuku_reinstall">Shizuku is not running. Open Shizuku and start it first</string>    <string name="use_shizuku">Run via Shizuku (no root)</string>
+    <string name="root_unknown">root: checking…</string>
+    <string name="root_none">root: unavailable (install Magisk / KernelSU, then tap the button)</string>
+    <string name="root_ok_manager">root: %1$s %2$s (%3$s)</string>
+    <string name="root_ok_plain">root: granted (%1$s)</string>
+    <string name="root_requested">Request sent — allow it in the %1$s dialog</string></resources>

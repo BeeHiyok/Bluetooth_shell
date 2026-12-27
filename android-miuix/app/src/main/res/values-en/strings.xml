@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- -m 版新增字符串的英文版（原版 strings.xml 同样是共享进来的）。 -->
+<resources>
+    <string name="app_name_miuix">BSH Miuix</string>
+
+    <string name="tab_connect">Connection</string>
+
+    <string name="miuix_connect">Connect</string>
+    <string name="miuix_disconnect">Disconnect</string>
+    <string name="miuix_send">Send</string>
+    <string name="miuix_cancel">Cancel</string>
+    <string name="miuix_close_input">Close</string>
+
+    <string name="miuix_host_hint">Peer IP</string>
+    <string name="miuix_port_hint">Port</string>
+    <string name="miuix_token_hint">Token</string>
+    <string name="miuix_command_hint">Type a command…</string>
+    <string name="miuix_need_host">Enter the peer IP first</string>
+    <string name="miuix_connecting">Connecting to %1$s…</string>
+
+    <string name="miuix_zoom_out">A-</string>
+    <string name="miuix_zoom_in">A+</string>
+
+        <string name="miuix_scan_idle">Scan for an unpaired executor nearby</string>
+    <string name="miuix_section_permission">Permissions</string>
+    <string name="miuix_perm_bt">Bluetooth (connect / scan for executors)</string>
+    <string name="miuix_perm_net">Network (WiFi link)</string>
+    <string name="miuix_perm_storage">Storage (read selected files)</string>
+    <string name="miuix_perm_shizuku">Shizuku (run as shell)</string>
+    <string name="miuix_perm_optional">Optional</string>
+    <string name="miuix_perm_shizuku_why">The app works without Shizuku (normal or root identity). Installing it adds another elevation method, with its status managed by Shizuku.</string>
+    <string name="miuix_perm_install_time">Granted (at install time)</string>
+    <string name="miuix_perm_grant">Grant permission</string>
+    <string name="miuix_storage_title">All files access</string>
+    <string name="miuix_storage_why">Transfers work without it, but received files land in Android/data/&lt;pkg&gt;/files/ — most file managers cannot open that, so it looks like nothing arrived. With it they go to Download/BluetoothShell.</string>
+    <string name="miuix_storage_request">Grant</string>
+    <string name="miuix_recheck">Check again</string>
+    <string name="miuix_granted">Granted</string>
+    <string name="miuix_not_granted">Not granted</string>
+    <string name="miuix_section_defaults">Connection defaults</string>
+    <string name="miuix_shell_default">Use persistent shell by default</string>
+    <string name="miuix_shell_why">Only a persistent shell keeps cd and variables, and gives colours and full-screen programs (vim/top). Off means one process per command, with a real exit code for each.</string>
+    <string name="miuix_keep_editor">Keep command-history keys</string>
+    <string name="miuix_keep_editor_why">On: Up/Down at the prompt browses history. The cost is messy long-command echo because the remote line editor redraws the whole line and the local terminal cannot interpret its wide-line redraw. Off: echo is handled by the system line discipline, whose column count matches the screen, so long commands stay clean. The history command still works. Takes effect on the next connection.</string>
+    <string name="miuix_timeout_default">Default timeout (ms)</string>
+    <string name="miuix_timeout_why">Empty = server default (no timeout)</string>
+    <string name="miuix_section_ui">Interface</string>
+    <string name="miuix_terminal_font">Terminal font size</string>
+    <string name="miuix_font_why">Same setting as pinch-to-zoom and A- / A+ on the terminal page</string>
+    <string name="miuix_section_about">About</string>
+    <string name="miuix_version">Version</string>
+    <string name="miuix_protocol">Protocol</string>
+    <string name="miuix_licenses">Third-party open-source licences</string>
+    <string name="miuix_license_self">Copyright and licence (proprietary)</string>
+    <string name="miuix_notice">Notices and provenance</string>
+    <string name="miuix_on">On</string>
+    <string name="miuix_off">Off</string>    <string name="miuix_dl_fallback">Without “All files access”, received files land in Android/data/&lt;pkg&gt;/files/ — most file managers cannot open that, so it looks like nothing arrived. Grant it on the right and files go to Download/BluetoothShell instead.</string>    <string name="miuix_upload_unreadable">Cannot read %1$s. Since Android 11 an app cannot read another app\'s file in shared storage — use "Select file to send", or grant "All files access" in Settings.</string>
+    <string name="miuix_connected_short">Connected</string>
+    <string name="miuix_disconnected_short">Not connected</string>
+    <string name="miuix_terminal_direct">Typing directly into the terminal</string>
+    <string name="miuix_use_input">Use input box</string>
+    <string name="miuix_bond_failed">Pairing failed: %1s. You can pair manually in system settings.</string>
+    <string name="miuix_section_path">Path and threads</string>
+    <string name="miuix_section_actions">Actions</string>
+    <string name="miuix_phase3_note">All four transfer paths are wired: Bluetooth is used while a session is connected, otherwise WiFi.</string>
+    <string name="miuix_xfer_channel">Transfer channel</string>
+    <string name="miuix_xfer_auto">Auto</string>
+    <string name="miuix_xfer_wifi">WiFi only</string>
+    <string name="miuix_xfer_bt">Bluetooth only</string>
+    <string name="miuix_xfer_why">Auto = WiFi first, Bluetooth as fallback: with the executor IP filled in it uses WiFi (much faster, and does not tie up the Bluetooth link the terminal uses); without an IP it falls back to the Bluetooth session. All three paths were verified byte for byte.</string>
+    <!-- The actual path in effect (2026-10-07). The old footer said "Bluetooth is
+         used while a session is connected", which contradicted the real behaviour
+         (WiFi first) — this now reports what will really happen. -->
+    <string name="miuix_xfer_now">Will use</string>
+    <string name="miuix_xfer_now_wifi">WiFi (WiFi only: needs the executor IP; without it transfers cannot start)</string>
+    <string name="miuix_xfer_now_bt">Bluetooth (Bluetooth only: needs a connected session)</string>
+    <string name="miuix_xfer_now_auto_wifi">Auto to WiFi (IP %1$s is set; falls back to Bluetooth only if WiFi fails)</string>
+    <string name="miuix_xfer_now_auto_bt">Auto to Bluetooth (no executor IP yet; fill it in to use WiFi, which is much faster)</string>
+    <string name="miuix_xfer_footer">WiFi is preferred: with the executor IP filled in transfers go over WiFi, falling back to the Bluetooth session only when WiFi is unreachable. Now: %1$s</string>
+    <string name="miuix_xfer_bt_unavailable">The selected transfer channel needs a Bluetooth session, but none is connected. Connect on the Connection page, or switch to Auto / WiFi only.</string>
+    <string name="miuix_go_connect">Connect</string>
+    <string name="transport_auto_short">Auto</string>
+    <string name="miuix_section_target">Target</string>
+    <string name="miuix_section_link">Link</string>
+    <string name="miuix_section_elevate">Execution identity</string>
+    <string name="miuix_section_token">Authentication</string>
+    <string name="miuix_token_placeholder">Same as the token in the server banner</string>
+    <string name="miuix_status_idle">Not connected</string>
+    <string name="miuix_bt_permission">“Nearby devices” permission is needed to list bonded devices</string>
+    <string name="miuix_grant">Grant</string>
+    <string name="miuix_no_bonded">No bonded device yet: pair with the executor in system settings, or just type an IP above to use Wi-Fi.</string>
+    <string name="miuix_bt_unavailable">No usable Bluetooth on this phone, or the device address is invalid</string>
+    <string name="miuix_need_device">Pick a bonded device first</string>
+    <string name="miuix_bt_but_manual_ip">The link is Bluetooth, but the target is a manual IP (WiFi). Change the link or pick a Bluetooth device.</string>
+    <string name="miuix_token_empty_blocked">Token is empty. Fill it in, or enable “Allow empty token” in Settings.</string>
+    <string name="miuix_allow_empty_token">Allow empty token</string>
+    <string name="miuix_hide_audio">Hide audio devices</string>
+    <string name="miuix_hide_audio_why">On by default. Headsets, speakers and car kits cannot be executors, so showing them only makes the list easier to mispick.</string>
+    <string name="miuix_hide_unnamed">Hide unnamed Bluetooth devices</string>
+    <string name="miuix_hide_unnamed_why">Off by default. When shown, unnamed devices use their Bluetooth address, which looks like noise. Turn this on to hide them. Turn it back off before connecting to one.</string>
+    <string name="miuix_allow_empty_token_why">Off by default: tapping Connect with an empty token shows a reminder, matching the original client. On: an empty token connects directly, which is only useful when the executor itself has no token.</string>
+
+    <!-- With session keep-alive (protocol v2) a dropped link is NOT an exited interpreter. -->
+    <string name="session_ended_keepalive">The interpreter of that session has ended. A keep-alive link is not torn down by a single exit, so the connection stays up. The locally remembered session has been cleared: pick a live session under Sessions, or reconnect (top right) to get a fresh one.</string>
+    <string name="miuix_banner_env">%1$s · %2$s · identity %3$s</string>
+    <string name="term_hint_ctrl_d">Ctrl-D at the prompt does not exit (to prevent accidental exits). Type exit to leave.</string>
+
+    <!-- Sessions and history (2026-10-06). See the Chinese file for the full rationale. -->
+    <string name="key_sessions">Sessions</string>
+    <string name="sess_title">Sessions &amp; history</string>
+    <string name="sess_close">Close</string>
+    <string name="sess_tab_live">Live sessions</string>
+    <string name="sess_tab_history">History</string>
+    <string name="sess_refresh">Refresh</string>
+    <string name="sess_attach">Attach</string>
+    <string name="sess_reattach">Re-attach</string>
+    <string name="sess_detach">Detach</string>
+    <string name="sess_kill">End</string>
+    <string name="sess_clear_log">Clear log</string>
+    <string name="sess_view_history">View history</string>
+    <string name="sess_forget">Forget</string>
+    <string name="sess_default_title">Terminal session</string>
+    <string name="sess_default_title_dated">Terminal · %1$s</string>
+    <string name="sess_current_tag">current</string>
+    <string name="sess_attached_tag">attached</string>
+    <string name="sess_field_identity">Identity</string>
+    <string name="sess_field_size">Size</string>
+    <string name="sess_field_activity">Last activity</string>
+    <string name="sess_field_usage">Usage</string>
+    <string name="sess_usage_value">log %1$s · ring %2$s</string>
+    <string name="sess_identity_normal">normal</string>
+    <string name="sess_none">—</string>
+    <string name="sess_current_line">Attached to: %1$s</string>
+    <string name="sess_no_current_line">Not attached to any session</string>
+    <string name="sess_log_path">Log: %1$s (path on the executor)</string>
+    <string name="sess_waiting">Waiting for the executor…</string>
+    <string name="sess_list_timeout">No session list after %1$d s: this link is probably dead (half-open connection). Disconnect and connect again.</string>
+    <string name="sess_request_failed">Could not send the request (session just dropped, or the protocol side is not wired up yet)</string>
+    <string name="sess_unavailable">Live sessions need the executor to support session keep-alive (protocol v2): this executor has not reported v2 yet (or the link just dropped and is not handshaken), so this list is empty — that does NOT mean the executor has no sessions. History is unaffected: type a session id or a path and read it.</string>
+    <string name="sess_unavailable_short">This executor does not report protocol v2: the action is unavailable (history still works)</string>
+    <string name="sess_need_link">Connect to the executor first (sessions and history use the session link)</string>
+    <string name="sess_file_busy">A file transfer is already running on this link; wait for it to finish</string>
+    <string name="sess_empty">The executor has no live session</string>
+    <string name="sess_attach_sent">Attaching to %1$s …</string>
+    <string name="sess_attached">Attached to %1$s</string>
+    <string name="sess_adopted_own">Remembered this run\'s own session %1$s (together with its own token): after you kill the app and reconnect, it will be re-attached automatically.</string>
+    <string name="sess_adopt_failed">Could not adopt this run\'s own session (every candidate was rejected by the executor). Nothing is broken: this connection keeps working, and the next reconnect will try again.</string>
+    <string name="sess_attach_lost">The link dropped, so the attachment is gone (it will be re-attached after reconnect if enabled)</string>
+    <string name="sess_detach_sent">Detach requested (the session keeps running on the executor)</string>
+    <string name="sess_detached_local">Detached (local record only)</string>
+    <string name="sess_detached_ok">Detached: the session keeps running on the executor and can be re-attached anytime</string>
+    <string name="sess_no_current">Not attached to any session</string>
+    <string name="sess_kill_sent">End requested for %1$s</string>
+    <string name="sess_gone">Session %1$s has ended</string>
+    <string name="sess_forgotten">Forgot the locally remembered session (nothing changed on the executor)</string>
+    <string name="sess_op_failed">%1$s failed: %2$s</string>
+    <string name="sess_attach_failed_fallback">The previous session can no longer be attached (executor said: %1$s) — this connection already has a fresh session the executor created for you, so just use it. The dead id has been cleared locally, so the next reconnect will not hit it again.</string>
+    <string name="sess_confirm_kill">End session %1$s? Its processes will be killed; this cannot be undone.</string>
+    <string name="sess_confirm_clear">Clear the log of %1$s? Only the log file goes away; the session keeps running.</string>
+    <string name="sess_confirm_yes">Confirm</string>
+    <string name="sess_clear_sent">Log clear requested for %1$s</string>
+    <string name="sess_clear_started">Clearing the log of %1$s (via the file channel: upload a 0-byte file to truncate it)</string>
+    <string name="sess_clear_done">Log cleared</string>
+    <string name="sess_clear_timeout">Clear timed out: no reply from the executor</string>
+    <string name="sess_clear_prepare_failed">Could not create the temporary file; nothing was cleared</string>
+    <!-- Reported by the positioning marker (an empty SESSION_REPLAY) at the head of a replay. -->
+    <string name="sess_replay_gap">%1$s of output from the disconnected period is gone for good (both the log and the in-memory ring have dropped it); showing from the earliest point the executor can give</string>
+    <string name="sess_manual_label">Session id, or a file path on the executor (treated as a path when it contains /)</string>
+    <string name="sess_manual_hint">8f3a1c2d or sessions/8f3a1c2d.log</string>
+    <string name="sess_manual_action">Open</string>
+    <string name="sess_manual_empty">Type a session id or a path first</string>
+    <string name="sess_history_hint">Read-only. Pulled in 64 KB chunks through the session link\'s file channel; “Load more” continues. Logs default to %1$s (relative to the executor\'s receive directory).</string>
+    <string name="sess_history_choose">No file selected yet</string>
+    <string name="sess_history_empty_body">(empty)</string>
+    <string name="sess_history_empty">This file is empty, or the executor has not written it yet</string>
+    <string name="sess_history_end">End of file reached</string>
+    <string name="sess_history_more">%1$s not loaded yet — tap “Load more”</string>
+    <string name="sess_window_full">The display window hit its %1$s character limit: use “Latest” to jump to the end, or “Reload” to start over</string>
+    <string name="sess_fetch_failed">The file channel could not send (the session may have just dropped)</string>
+    <string name="sess_fetch_timeout">No reply in %1$d s: this link is probably dead (half-open connection — the peer was killed or moved away, so no EOF arrives)</string>
+    <string name="sess_reload">Reload</string>
+    <string name="sess_load_tail">Latest</string>
+    <string name="sess_load_more">Load more</string>
+    <string name="sess_stop">Stop</string>
+    <string name="sess_copy_all">Copy all</string>
+    <string name="sess_copied">Copied to the clipboard</string>
+    <string name="sess_status">%1$s · %2$s chars loaded · %3$s total · next offset %4$d</string>
+    <string name="sess_usage_hint">Retention is unlimited by design: sessions and logs live on the executor. This screen only shows usage and offers manual end / clear actions.</string>
+    <string name="sess_auto_attach">Re-attach the last session after reconnect</string>
+    <string name="sess_auto_attach_why">On by default. When the remote shell exits, the client reconnects — and then re-attaches the session you were in (screen is reset first, then the replay is applied from the known sequence). Turn it off to always start with a clean session.</string>
+
+    <!-- New session (2026-10-06): pick identity + size, then auto-attach to it. -->
+    <string name="sess_new">New</string>
+    <string name="sess_new_hint">Create a new session: pick the identity and size, then it switches to it automatically (the session you are in keeps running untouched).</string>
+    <string name="sess_new_identity">Identity</string>
+    <string name="sess_new_size">Size (cols × rows)</string>
+    <string name="sess_new_cols">Cols</string>
+    <string name="sess_new_rows">Rows</string>
+    <string name="sess_new_confirm">Create and attach</string>
+    <string name="sess_new_cancel">Cancel</string>
+    <string name="sess_new_busy">Creating…</string>
+    <string name="sess_new_created">Created %1$s, attaching now</string>
+    <string name="sess_new_failed">Create failed: %1$s</string>
+    <string name="sess_new_timeout">The executor never reported the new session (it may still have been created — refresh the list)</string>
+    <string name="sess_new_unsupported">This executor does not support creating sessions (it dropped the link) — use another one or upgrade it. Other sessions are unaffected.</string>
+    <string name="sess_new_not_wired">Not wired up yet: this client lacks the engine entry for "new session" (the shared sources must add nativeSessionNew and ShellLink.sessionNew). Neither the executor nor your device is at fault.</string>
+    <string name="sess_new_name">Name (optional, leave blank to use the default name)</string>
+
+    <!-- Optional credentials (2026-10-07, user request): off by default, same as
+         before (a credential is required); on means anyone may attach, for
+         sharing one session across devices. -->
+    <string name="sess_new_open">No credential (any device may attach)</string>
+    <string name="sess_new_open_off_short">Credential</string>
+    <string name="sess_new_open_on_short">No credential</string>
+    <string name="sess_new_open_on">This session has no credential: any device that can reach the executor may attach to it, rename it or end it. Use this to share one session between a phone and a computer.</string>
+    <string name="sess_new_open_off">This session requires a credential: only the connection that created it (holding its token) may attach, rename or end it. Turn the switch above on to let other devices use it.</string>
+
+    <!-- Session names (2026-10-06, now a protocol field): the name travels with the
+         session and other devices see it too. The local table is only a fallback
+         (old executor / offline) — the UI marks those with "local" and says so. -->
+    <string name="sess_rename">Rename</string>
+    <string name="sess_rename_hint">Name</string>
+    <string name="sess_rename_save">Save</string>
+    <string name="sess_rename_sent">Rename sent to the executor: %1$s (the name travels with the session, so other devices see it too)</string>
+    <string name="sess_rename_local_only">This executor does not support shared names, so %1$s exists on this device only (others cannot see it, and it is lost if you switch devices)</string>
+    <string name="sess_rename_local_cleared">Custom name cleared. Default name restored.</string>
+    <string name="sess_name_local_tag">local</string>
+
+    <!-- Self-healing notice when the remembered "home" session is unreachable
+         (2026-10-06): never fall back silently, or the user thinks the history is gone. -->
+    <string name="sess_home_healed">The previous session (%1$s) is unreachable — this device has no credential for it, or it has ended. Switched to this connection\'s session %2$s</string>
+    <string name="sess_home_unreachable">The previous session (%1$s) is unreachable — this device has no credential for it, or it has ended. Switching to another one</string>
+    <string name="sess_home_healed_old">The previous session (%1$s) is unreachable — this device has no credential for it, or it has ended. Back on %2$s, replaying its history</string>
+
+    <!-- Quick Codex entry point on the connected device -->
+    <string name="key_codex">Codex</string>
+    <string name="codex_title">Start Codex</string>
+    <string name="codex_close">Close</string>
+    <string name="codex_project_dir">Remote project directory</string>
+    <string name="codex_project_dir_hint">Leave blank to use the current shell directory</string>
+    <string name="codex_bypass">High privilege mode</string>
+    <string name="codex_bypass_warning">This passes --dangerously-bypass-approvals-and-sandbox. Codex skips approvals and disables its sandbox. Use this only when you fully trust the remote device and directory.</string>
+    <string name="codex_confirm_body">High privilege mode disables Codex approval and sandbox protections. Start it anyway?</string>
+    <string name="codex_confirm_cancel">Back</string>
+    <string name="codex_confirm_yes">Confirm start</string>
+    <string name="codex_start">Start</string>
+    <string name="codex_starting">Preparing Codex…</string>
+    <string name="codex_started">The Codex launch command was sent. If Codex is not installed or logged in, the remote error will appear in the terminal.</string>
+    <string name="codex_mode_disconnected">Not connected. Connect before starting Codex.</string>
+    <string name="codex_mode_shell">Persistent shell (%1$s) is active. The Codex command will be sent directly.</string>
+    <string name="codex_mode_exec">Exec mode is active. The link will reconnect as a persistent shell first, keeping its connection settings.</string>
+    <string name="codex_shell_unknown">remote shell</string>
+    <string name="codex_not_connected">Not connected to an executor, so Codex cannot start.</string>
+    <string name="codex_requires_shell">The executor granted exec mode, so interactive Codex cannot start.</string>
+    <string name="codex_reconnect_failed">Could not reconnect a persistent shell for Codex: %1$s</string>
+    <string name="codex_invalid_directory">The project directory cannot be safely quoted: %1$s</string>
+    <string name="codex_start_failed">Codex could not start</string>
+    <string name="codex_cancelled">Codex launch cancelled</string>
+</resources>

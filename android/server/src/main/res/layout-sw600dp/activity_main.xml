@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    执行端的平板布局（最小宽度 ≥ 600dp 时自动启用）。
+
+    手机上是「设置在上、日志在下」竖着堆；平板屏幕宽，改成**左右双栏**：
+    左栏设置（设置项不多，窄一点够用），右栏日志整块铺开——日志越长越好用，
+    而且设置和日志能同时看见，改完设置立刻能看到效果。
+
+    控件 id 和手机版完全一致，MainActivity 不需要任何改动。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <!-- ============ 左栏：设置 ============ -->
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingEnd="16dp">
+
+            <TextView
+                android:id="@+id/versionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/statusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/tokenInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/hint_token"
+                android:importantForAutofill="no"
+                android:inputType="text" />
+
+        <!--
+            root 和 Shizuku 是**两种并列的提权方式**，所以按钮并排一行、等宽，
+            状态各自一行。
+
+            按钮叫「申请」而不是「检测」：跑一次 su（或者向 Shizuku 要权限）
+            本来就会弹出授权框——**这个动作本身就是在申请权限**。
+            至于查到了什么、是哪个管理器、版本多少，都由下面的状态行显示。
+
+            root 没有开关了：身份由客户端点名，服务端只负责「有没有」。
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/probeRootButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/probe_root" />
+
+            <Button
+                android:id="@+id/shizukuButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/shizuku_request" />
+        </LinearLayout>
+
+        <!-- root 状态。打开 App 就自动探测一次，不用先点按钮。 -->
+        <TextView
+            android:id="@+id/suPathText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:text="@string/root_unknown" />
+
+        <!-- Shizuku 状态，同样打开就显示。 -->
+        <TextView
+            android:id="@+id/shizukuText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:text="@string/shizuku_unknown" />
+
+            <!--
+                无头设备（电视盒子 / 车机 / 开发板）上没人能点系统的配对确认框，
+                勾上就用不要求配对的不安全通道监听。认证靠协议里的 token。
+            -->
+            <CheckBox
+                android:id="@+id/allowUnpairedCheck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/allow_unpaired" />
+
+            <!-- WiFi 文件通道：和蓝牙那条完全独立，可以同时开着 -->
+            <CheckBox
+                android:id="@+id/wifiCheck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/wifi_channel" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/wifiPortInput"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/wifi_port_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLines="1" />
+
+                <Button
+                    android:id="@+id/wifiStorageButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="0dp"
+                    android:text="@string/grant_storage" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/wifiAddressText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceSmall" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/label_mode" />
+
+            <Spinner
+                android:id="@+id/modeSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/cwdInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="@string/hint_cwd"
+                android:importantForAutofill="no"
+                android:inputType="text" />
+
+            <Button
+                android:id="@+id/toggleButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/start_service" />
+
+            <Button
+                android:id="@+id/batteryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/battery_button" />
+
+            <Button
+                android:id="@+id/discoverableButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/discoverable_button" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ============ 右栏：日志 ============ -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="3"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/log_title"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/clearLogButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/clear_log" />
+        </LinearLayout>
+
+        <!-- 平板高度富余，日志区直接铺满右栏剩余空间 -->
+        <ScrollView
+            android:id="@+id/logScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#11000000">
+
+            <TextView
+                android:id="@+id/logText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:padding="6dp"
+                android:textSize="11sp" />
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

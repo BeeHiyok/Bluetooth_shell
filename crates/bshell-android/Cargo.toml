@@ -1,0 +1,18 @@
+[package]
+name = "bshell-android"
+description = "Rust core of the Android command sender: client state machine plus a tiny JNI surface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "bshell_android"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bshell-proto.workspace = true
+bshell-jni.workspace = true
+# 并行文件传输复用 core 里的实现（和平台无关，只依赖 std + 协议）。
+# 共享一份而不是各写一遍，是为了让 CLI 和安卓走的是**同一条代码路径**。
+bshell-core.workspace = true

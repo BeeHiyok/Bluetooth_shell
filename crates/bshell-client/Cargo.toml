@@ -1,0 +1,15 @@
+[package]
+name = "bshell-client"
+description = "Reference TCP client used to exercise and verify the Bluetooth shell server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bsh-client"
+path = "src/main.rs"
+
+[dependencies]
+bshell-proto.workspace = true
+bshell-core.workspace = true

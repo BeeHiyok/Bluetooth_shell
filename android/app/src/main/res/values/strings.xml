@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  默认语言：简体中文。
+  英文文案在 values-en/strings.xml 里；因为默认资源就是中文，
+  所以即使手机系统语言不是中文，界面也仍然是中文。
+
+  以 \n 开头或结尾的字符串用双引号包住，否则资源编译器会把空白吃掉。
+-->
+<resources>
+    <string name="app_name">蓝牙命令发送器</string>
+
+    <string name="refresh">刷新</string>
+    <!-- 终端功能键行：触屏上没有这些键，但终端离不开它们 -->
+    <string name="key_ctrl">CTRL</string>
+    <string name="key_alt">ALT</string>
+    <string name="key_alt_on">ALT ✓</string>
+    <string name="key_esc">ESC</string>
+    <string name="key_tab">TAB</string>
+    <string name="key_up">↑</string>
+    <string name="key_down">↓</string>
+    <string name="key_left">←</string>
+    <string name="key_right">→</string>
+    <string name="key_pipe">|</string>
+    <string name="key_slash">/</string>
+    <string name="key_dash">-</string>
+    <string name="key_home">~</string>
+    <string name="key_more">&gt;</string>
+    <string name="key_paste">粘贴</string>
+    <!-- 鼠标上报开关（远端程序打开后如果崩了，用户得有办法关掉） -->
+    <string name="key_mouse">鼠标</string>
+    <string name="key_mouse_on">鼠标 ✓</string>
+    <string name="mouse_off_toast">已关闭鼠标上报，现在点屏幕可以唤起键盘了。</string>
+    <!-- 行式输入框的显示策略 -->
+    <string name="collapse_input_on_ime">输入法弹出时收起下方输入框</string>
+    <string name="hide_audio_devices">隐藏耳机等音频设备</string>
+    <string name="settings_menu">设置</string>
+    <string name="session_info">会话信息</string>
+    <string name="session_info_none">还没有连接过。</string>
+    <string name="overflow_glyph">⋮</string>
+
+    <!-- WiFi 文件传输 -->
+    <string name="transfer_title">文件传输</string>
+    <string name="tab_terminal">终端</string>
+    <string name="tab_transfer">文件传输</string>
+    <string name="wifi_host_hint">执行端 IP（如 192.168.1.5）</string>
+    <string name="wifi_port_hint">端口</string>
+    <string name="remote_path_hint">取回哪个文件（上传不用填，用文件原名）</string>
+    <string name="threads_label">线程</string>
+    <string name="threads_one">1</string>
+    <string name="send_file">选文件发送</string>
+    <string name="get_file">取回文件</string>
+    <string name="grant_storage">存储权限</string>
+    <string name="transfer_progress">%1$s / %2$s（%3$d%%）· %4$d 线程</string>
+    <string name="transfer_done">已传完 %1$s，用了 %2$d 线程</string>
+    <string name="transfer_running">正在传 …</string>
+    <string name="transfer_busy">上一个传输还没结束</string>
+    <string name="no_file_picked">没有选择文件</string>
+    <string name="need_wifi_host">请先填执行端的 IP 和端口</string>
+    <string name="need_remote_path">取回文件需要填远端路径</string>
+    <string name="storage_ok">存储权限已就绪，收到的文件能写到公共目录了</string>
+    <string name="storage_request">已申请存储权限，请在系统弹窗里允许</string>
+    <string name="transfer_progress_bt">%1$s / %2$s（%3$d%%）· 蓝牙</string>
+    <string name="transfer_done_bt">已通过蓝牙发出 %1$s</string>
+    <string name="transfer_done_dl">已收到 %1$s → %2$s</string>
+    <string name="transfer_link_lost">蓝牙连接断了，传输中止</string>
+    <string name="transfer_batch">第 %1$d / %2$d 个文件</string>
+
+    <!-- 长按条目的菜单 -->
+    <string name="entry_download">下载到本机</string>
+    <string name="entry_copy">复制到服务端其他目录</string>
+    <string name="entry_move">移动到服务端其他目录</string>
+    <string name="entry_props">属性</string>
+
+    <!-- 属性对话框 -->
+    <string name="prop_name">名称</string>
+    <string name="prop_path">路径</string>
+    <string name="prop_type">类型</string>
+    <string name="prop_type_dir">文件夹</string>
+    <string name="prop_type_file">文件</string>
+    <string name="prop_size">大小</string>
+    <string name="prop_mtime">修改时间</string>
+    <string name="prop_unknown">（未知）</string>
+
+    <string name="pick_target_copy">点一个目录，把它复制进去</string>
+    <string name="pick_target_move">点一个目录，把它移进去</string>
+    <string name="copy_done">已复制到 %1$s</string>
+    <string name="copy_failed">复制失败</string>
+
+    <!-- 速度与预估时间 -->
+    <string name="rate">%1$s/s</string>
+    <string name="eta">剩 %1$s</string>
+    <string name="browse_button">浏览对端文件</string>
+    <string name="browse_title">对端文件</string>
+    <string name="browse_up">上一级</string>
+    <string name="browse_refresh">刷新</string>
+    <string name="browse_loading">正在读取目录 …</string>
+    <string name="browse_empty">（这个目录是空的）</string>
+    <string name="browse_need_conn">请先连接蓝牙，或在上方填好 WiFi 地址</string>
+    <string name="browse_close">关闭</string>
+    <string name="browse_pick">选这个下载</string>
+    <string name="browse_dir_rows">%1$d 个目录，%2$d 个文件</string>
+    <string name="transport_auto">传输方式：自动（有 WiFi 地址就走 WiFi）</string>
+    <string name="transport_bt">传输方式：只用蓝牙</string>
+    <string name="transport_wifi">传输方式：只用 WiFi</string>
+    <string name="transport_need_bt">选了「只用蓝牙」，但蓝牙没连上</string>
+    <string name="transport_need_wifi">没填对端地址：选「手动输入 IP」时在下面那个框里填，其余情况先在「文件传输」页填</string>
+    <string name="all_devices_filtered">设备都被「隐藏音频设备」过滤掉了，取消勾选可以看到全部。</string>
+    <!-- 长按终端选字后弹出的上下文菜单 -->
+    <string name="menu_copy">复制</string>
+    <string name="menu_select_all">全选</string>
+    <string name="menu_selection_count">已选 %1$d 字符</string>
+    <string name="key_ctrl_on">CTRL ✓</string>
+    <string name="terminal_mode_hint">终端模式：按键直接送到远端；点终端可唤起键盘。</string>
+    <string name="scan_start">扫描设备</string>
+    <string name="scan_stop">停止扫描</string>
+    <string name="scanning">正在扫描附近设备 …（对方需要处于「可被发现」状态）</string>
+    <string name="scan_done">扫描完成：已配对 %1$d 台，附近发现 %2$d 台未配对。</string>
+    <string name="scan_found_nothing">没扫到设备。确认对方已打开「允许被发现」，再试一次。</string>
+    <string name="scan_failed">无法启动扫描，请检查「附近的设备」权限。</string>
+    <string name="tag_paired">已配对</string>
+    <string name="tag_unpaired">未配对</string>
+    <string name="bonding">正在和 %1$s 配对 …（两端都要点确认）</string>
+    <string name="bond_failed">配对失败或已取消。</string>
+    <string name="bond_timeout">配对超时。请重试，或先在系统设置里手动配对。</string>
+    <string name="no_devices">没找到设备。点「扫描设备」找附近的机器，对方需要先打开「允许被发现」。</string>
+    <!-- 上次连的设备找不到了（多半是对方重新配对、蓝牙地址变了） -->
+    <string name="saved_device_missing">上次连接的「%1$s」已不在列表里，请重新选择（对方重新配对后蓝牙地址会变，旧配对会失效）。</string>
+    <string name="connect">连接</string>
+    <string name="disconnect">断开</string>
+    <string name="send">发送</string>
+    <string name="cancel">取消</string>
+    <string name="clear">清屏</string>
+
+    <string name="token_hint">服务端打印的连接令牌 token</string>
+    <string name="allow_empty_token">允许 token 为空</string>
+    <string name="empty_token_ok">允许 token 为空：服务端必须是 --no-auth 启动的（或者执行端界面里 token 留空）。</string>
+    <string name="timeout_hint">超时毫秒数（留空 = 用服务端默认值）</string>
+    <string name="timeout_hint_unlimited">已选择不限超时</string>
+    <string name="timeout_hint_shell">常驻 shell 模式下不适用（一个会话只有一个进程）</string>
+    <string name="timeout_unlimited">不限超时</string>
+    <string name="command_hint">输入 shell 命令</string>
+    <string name="shell_mode">常驻 shell（保留 cd / set 状态，但没有逐条退出码）</string>
+    <string name="unnamed_device">（未命名设备）</string>
+
+    <string name="protocol_version">协议 v%1$d · Rust 核心已加载</string>
+    <string name="no_adapter">本机没有蓝牙适配器。</string>
+    <string name="no_paired_devices">没有已配对的设备。请先在系统设置里和电脑配对。</string>
+    <string name="paired_devices">已配对 %1$d 台设备，选中电脑后点「连接」。</string>
+    <string name="need_permission">需要蓝牙权限。</string>
+    <string name="permission_denied">蓝牙权限被拒绝，无法使用任何设备。</string>
+    <string name="pick_device_first">请先选择一台已配对的设备。</string>
+    <string name="token_required">请填写 bsh-server 启动时打印的 token。</string>
+    <!-- 未配对设备直接连（执行端默认用不安全通道监听，无需配对） -->
+    <string name="connecting_no_pair">正在连接 %1$s（未配对，走无需配对的通道）…</string>
+    <string name="out_unpaired_fallback">未配对直连失败，改走配对流程…</string>
+    <string name="connecting">正在连接 %1$s …</string>
+    <string name="connecting_retry">连接失败，正在重试（第 %1$d/%2$d 次）…</string>
+    <string name="disconnecting">正在断开 …</string>
+    <string name="switching_mode">正在切换会话模式，重连中 …</string>
+    <string name="out_switching_mode">"\n=== 切换会话模式为 %1$s，正在用新模式重连 ===\n"</string>
+    <string name="connected_status">已连接，可以输入命令了。</string>
+    <!-- shell 模式是 PTY 真终端：详细信息放状态栏，不写进远端屏幕（会盖住提示符） -->
+    <string name="connected_shell">已连接；%1$s；%2$s</string>
+    <string name="disconnected_status">已断开：%1$s</string>
+    <string name="flag_timeout">，超时被杀</string>
+    <string name="flag_killed">，已取消</string>
+
+    <!-- 输出区的行内标记 -->
+    <string name="out_command">"\n&gt; %1$s\n"</string>
+    <string name="out_connected">"\n=== 已连接 ===\n"</string>
+    <string name="out_disconnected">"\n=== 已断开：%1$s ===\n"</string>
+    <string name="out_stderr">"[标准错误] "</string>
+    <string name="out_exit">"\n[退出码 %1$d%2$s]  这是第 %3$d 条命令\n"</string>
+    <string name="out_error">"\n[错误码 %1$d] %2$s\n"</string>
+    <string name="out_cancel_sent">"\n[已请求服务端取消命令 %1$d]\n"</string>
+    <string name="out_protocol_error">"\n[协议错误] %1$s\n"</string>
+
+    <!-- 握手信息 -->
+    <string name="info_version">协议版本：%1$s</string>
+    <string name="info_server">服务端：%1$s</string>
+    <string name="info_os">运行平台：%1$s</string>
+    <string name="info_mode">会话模式：%1$s</string>
+    <string name="info_shell">解释器：%1$s</string>
+    <string name="info_cwd">工作目录：%1$s</string>
+    <string name="mode_exec">exec（每条命令一个进程，有退出码）</string>
+    <string name="mode_shell">shell（常驻解释器，保留状态但没有退出码）</string>
+    <string name="mode_name_exec">exec</string>
+    <string name="mode_name_shell">shell</string>
+    <string name="out_mode_forced">"\n注意：你请求的是「%1$s」，但服务端实际授予的是「%2$s」。\n要用常驻 shell，请用默认参数（--mode auto）或 --mode shell 启动 bsh-server。\n"</string>
+
+    <!-- 断开原因 -->
+    <string name="reason_closed_by_peer">服务端关闭了连接</string>
+    <string name="reason_engine_rejected">本地协议栈拒绝了收到的数据</string>
+    <string name="reason_stream_broken">协议流已损坏</string>
+    <string name="reason_no_adapter">本机没有蓝牙适配器</string>
+    <string name="reason_permission">缺少蓝牙权限</string>
+    <string name="reason_connect_failed">连接失败</string>
+    <string name="reason_connect_failed_after_retries">连接失败（已尝试 %1$d 次）</string>
+    <string name="reason_unexpected">发生意外错误</string>
+    <string name="reason_closed_by_user">已主动断开</string>
+    <!-- 路径分区：说清楚哪一栏是服务端、哪一栏是本机 -->
+    <string name="section_server">服务端（对端设备）</string>
+    <string name="section_local">本机</string>
+    <string name="local_dir_hint">本机保存到（留空 = 默认下载目录）</string>
+
+    <!-- 目标设备 -->
+    <string name="target_unknown">目标设备：（未连接）</string>
+    <string name="target_unavailable">目标设备：当前选的那条通道用不了</string>
+    <string name="target_bt">目标设备：%1$s%2$s（蓝牙）</string>
+    <string name="target_wifi">目标设备：%1$s（WiFi %2$s:%3$d）</string>
+
+    <!-- 取消传输 -->
+    <string name="transfer_cancel">取消</string>
+    <string name="transfer_cancelled">已取消</string>
+
+    <string name="menu_storage">存储权限</string>    <string name="transfer_cancelling">正在取消…</string>
+    <string name="local_dir_bad">建不了目录 %1$s，已落到默认下载目录</string>
+    <string name="transport_bt_short">蓝牙</string>
+    <string name="transport_wifi_short">WiFi</string>
+    <string name="target_this_link">已连接的设备</string>    <string name="paired_tag">已连接</string>
+    <string name="token_rejected">token 错误：服务端拒绝了这次连接</string>
+    <string name="elevate_none">执行身份：普通（应用自身权限）</string>
+    <string name="elevate_root">执行身份：root（su）</string>
+    <string name="elevate_shizuku">执行身份：Shizuku（免 root 的 shell）</string>    <string name="elevate_switched">已切换执行身份：%1$s（解释器 %2$s）</string>
+    <string name="elevate_short_none">普通</string>
+    <string name="elevate_short_root">root</string>
+    <string name="elevate_short_shizuku">Shizuku</string>
+    <!--
+        状态行的格式：**连接状态；终端/会话；服务端版本**。
+        三段都用全角分号隔开，一眼能数清是哪三层信息。
+    -->
+    <string name="mode_label_shell">终端</string>
+    <string name="mode_label_exec">命令</string>
+    <string name="connected_line">已连接；%1$s；服务端 %2$s</string>
+    <string name="server_unknown">服务端</string>
+    <string name="peer_host_hint">对端 IP（走 WiFi 时用）</string>
+    <!-- 设备下拉里的第一条：不走蓝牙，直接用下面填的 IP 连。 -->
+    <string name="device_manual_ip">手动输入 IP</string>
+    <string name="device_manual_hint">在下面填对端 IP</string>
+    <string name="device_manual_need_ip">请先在下面填对端 IP</string>
+    <string name="remote_exit_reconnect">远端 shell 已退出，正在重连…</string>
+    <string name="remote_exit_give_up">远端解释器反复退出（%1$d 次），已停止自动重连。请检查执行身份后手动重连</string>
+    <!-- 终端（PTY）会话连上后打印的环境横幅。**由远端解释器自己 echo 出来**，
+         不是本地写屏幕——本地写会和远端光标错位（见 printShellBanner）。 -->
+    <string name="term_banner_link">[bshell] 已连接：%1$s　服务端 %2$s</string>
+    <string name="term_banner_env">%1$s · %2$s · 身份 %3$s · %4$s</string>
+    <string name="term_banner_mode">会话 %1$s</string>
+</resources>

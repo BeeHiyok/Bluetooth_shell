@@ -1,0 +1,15 @@
+[package]
+name = "bshell-server"
+description = "Windows execution end: accepts shell commands over Bluetooth RFCOMM/SPP or TCP"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bsh-server"
+path = "src/main.rs"
+
+[dependencies]
+bshell-proto.workspace = true
+bshell-core.workspace = true

@@ -1,0 +1,13 @@
+id=bshell-android-server
+name=Bluetooth Shell Server
+version=1.0.2
+versionCode=10002
+author=Bluetooth Shell
+description=把蓝牙 Shell 执行端装成系统应用：开机自启、拿到全部权限、不容易被系统杀掉。APK 放在 module 根目录（bsh-server.apk）。
+
+# 这是一个「无系统界面」的模块，只做三件事：
+#   1. 把 APK 装进 /system/priv-app，成为系统应用（权限不用弹窗、更难被杀）
+#   2. 开机后用 service.sh 把前台服务拉起来
+#   3. 提供 post-fs-data.sh 让 /data/local/tmp 可用（工作目录）
+#
+# 卸载模块不会自动卸载 priv-app 里的 APK，重启后即恢复；见 README。

@@ -1,0 +1,16 @@
+[package]
+name = "bshell-androidd"
+description = "Android execution end: runs bshell-core's session engine behind a JNI byte pump"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "bshell_androidd"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bshell-proto.workspace = true
+bshell-jni.workspace = true
+bshell-core.workspace = true

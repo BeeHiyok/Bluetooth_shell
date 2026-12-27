@@ -1,0 +1,9 @@
+[package]
+name = "bshell-proto"
+description = "Wire protocol for the Bluetooth shell: framing and message codec"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
